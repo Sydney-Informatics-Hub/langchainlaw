@@ -6,8 +6,8 @@ import pandas as pd
 from typing import Generator
 from pathlib import Path
 
-from langchain.chat_models import ChatOpenAI
-from langchain.schema import HumanMessage, SystemMessage
+from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_openai import ChatOpenAI
 
 from langchainlaw.prompts import CasePrompt, CasePromptField, PromptException
 from langchainlaw.cache import Cache
@@ -119,7 +119,7 @@ class Classifier:
                     self.log(f"[{case_id}] {prompt.name} - cached result")
                 else:
                     self.log(f"[{case_id}] {prompt.name} - asking LLM")
-                    response = self.chat([message]).content
+                    response = self.chat.invoke([message]).content
                     self.log(f"[{case_id}] pausing for {self.rate_limit}")
                     time.sleep(self.rate_limit)
         except Exception as e:
@@ -144,7 +144,7 @@ class Classifier:
         system_prompt = self.start_chat()
 
         if not self.test:
-            self.chat([system_prompt])
+            self.chat.invoke([system_prompt])
 
         for prompt in self.next_prompt():
             if not prompts or prompt.name in prompts:
