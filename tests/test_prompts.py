@@ -1,7 +1,7 @@
 import json
 import pytest
 import random
-from langchain.schema import HumanMessage
+from langchain_core.messages import HumanMessage
 from langchainlaw.prompts import parse_llm_json, PromptException
 from langchainlaw.classifier import Classifier
 
